@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLAYGTA6 — Cloud PS5 &amp; PS5 Pro Console Stream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/zqogrhrlfs.js" async type="module"></script>
+<style>
+wistia-player[media-id='zqogrhrlfs']:not(:defined){
+  background:center / cover no-repeat url('https://fast.wistia.com/embed/medias/zqogrhrlfs/swatch');
+  display:block;
+  filter:blur(5px);
+  padding-top:56.25%;
+}
+
+:root{
+  --bg:#090614;
+  --panel:#120c24;
+  --panel2:#1a1233;
+  --line:#2e204f;
+  --ink:#fdf6fa;
+  --muted:#b5a7cc;
+  --cyan:#38e8ff;
+  --peach:#ffbe92;
+  --coral:#ff726b;
+  --pink:#ff2e88;
+  --purple:#9b51ea;
+  --emerald:#14c584;
+  --amber:#eab338;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Rajdhani,system-ui,sans-serif;
+  font-size:18px;
+  line-height:1.5;
+  font-weight:500;
+  overflow-x:hidden;
+}
+body.streaming-active{
+  overflow:hidden;
+}
+.display{
+  font-family:Anton,Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+.mono{
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Top Navigation Bar */
+.bar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(9,6,20,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px;
+  height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{
+  font-family:Anton,Impact,sans-serif;
+  font-size:1.5rem;
+  text-decoration:none;
+  color:var(--ink);
+  letter-spacing:.03em;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.logo b{
+  background:linear-gradient(90deg,var(--pink),var(--peach));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  font-weight:400;
+}
+.logo span{color:var(--cyan)}
+.nav-status{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:.82rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.net-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  padding:6px 12px;
+  border-radius:4px;
+  color:var(--muted);
+}
+.net-pill strong{color:var(--emerald)}
+.pulse-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--emerald);
+  box-shadow:0 0 10px var(--emerald);
+  animation:blinkDot 1.4s infinite;
+}
+
+/* Leonida Sunset Backdrop & Pre-Game Lobby */
+.lobby-stage{
+  position:relative;
+  min-height:calc(100vh - 62px);
+  padding:36px 20px 64px;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,46,136,.24),transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 15%,rgba(56,232,255,.16),transparent 65%),
+    linear-gradient(180deg,#0b071c 0%,#160b30 45%,#090614 100%);
+  overflow:hidden;
+}
+.skyline-bg{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:180px;
+  color:rgba(255,46,136,.12);
+  pointer-events:none;
+  z-index:0;
+}
+.lobby-wrap{
+  position:relative;
+  z-index:2;
+  max-width:1180px;
+  margin:0 auto;
+}
+
+/* Game Header Banner */
+.game-banner{
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:24px;
+  background:linear-gradient(135deg,rgba(18,12,36,.94),rgba(26,18,51,.92));
+  border:1px solid var(--line);
+  border-top:4px solid var(--pink);
+  padding:28px;
+  box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,46,136,.18);
+  margin-bottom:26px;
+}
+@media(max-width:900px){
+  .game-banner{grid-template-columns:1fr;padding:22px}
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(56,232,255,.1);
+  border:1px solid rgba(56,232,255,.45);
+  color:var(--cyan);
+  font-size:.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  padding:4px 12px;
+  border-radius:3px;
+}
+.game-title{
+  margin:12px 0 8px;
+  font-size:clamp(2.4rem,5vw,4.1rem);
+  line-height:.95;
+  color:#fff;
+  text-shadow:0 4px 24px rgba(255,46,136,.45);
+}
+.game-title span{
+  background:linear-gradient(90deg,var(--peach),var(--pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.game-sub{
+  margin:0 0 18px;
+  color:var(--muted);
+  max-width:56ch;
+  font-size:1.05rem;
+}
+.spec-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.spec-tag{
+  background:#0c091a;
+  border:1px solid var(--line);
+  padding:5px 11px;
+  border-radius:4px;
+  font-size:.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--ink);
+}
+.spec-tag.cyan{
+  border-color:rgba(56,232,255,.45);
+  color:var(--cyan);
+}
+
+/* Session Readiness Panel */
+.session-box{
+  background:#0b0818;
+  border:1px solid var(--line);
+  border-left:4px solid var(--cyan);
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.session-box.connected{
+  border-left-color:var(--emerald);
+  box-shadow:inset 0 0 40px rgba(20,197,132,.08);
+}
+.session-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.session-label{
+  font-size:.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+}
+.state-badge{
+  font-size:.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(234,179,56,.12);
+  border:1px solid rgba(234,179,56,.4);
+  color:var(--amber);
+}
+.state-badge.connecting{
+  background:rgba(56,232,255,.12);
+  border-color:rgba(56,232,255,.45);
+  color:var(--cyan);
+}
+.state-badge.ready{
+  background:rgba(20,197,132,.14);
+  border-color:rgba(20,197,132,.5);
+  color:var(--emerald);
+}
+.telemetry-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.tele-item{
+  background:var(--panel);
+  border:1px solid #23183d;
+  padding:10px 12px;
+  border-radius:6px;
+}
+.tele-item small{
+  display:block;
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.tele-item strong{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.88rem;
+  color:#fff;
+}
+
+/* Connection Progress & Terminal Log */
+.boot-console{
+  background:#070510;
+  border:1px solid #22183a;
+  border-radius:6px;
+  padding:10px 12px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.74rem;
+  color:#9da8c7;
+}
+.boot-bar-track{
+  width:100%;
+  height:6px;
+  background:#17112b;
+  border-radius:99px;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+.boot-bar-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--emerald));
+  transition:width .25s ease;
+}
+.boot-log{
+  min-height:1.4em;
+  color:var(--cyan);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Action Buttons */
+.action-row{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  font-family:Anton,Impact,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:1.15rem;
+  padding:15px 26px;
+  border:0;
+  cursor:pointer;
+  color:#070512;
+  background:var(--cyan);
+  clip-path:polygon(0 0,100% 0,100% 72%,96% 100%,0 100%);
+  transition:transform .15s ease,background .15s ease,box-shadow .15s ease,opacity .15s ease;
+}
+.btn:hover:not(:disabled){
+  background:var(--peach);
+  transform:translateY(-2px);
+}
+.btn:disabled{
+  background:#23193d;
+  color:#6e608d;
+  cursor:not-allowed;
+  transform:none;
+}
+.btn.start-ready{
+  background:linear-gradient(90deg,var(--emerald),#2df5aa);
+  color:#03170f;
+  box-shadow:0 0 32px rgba(20,197,132,.45);
+  animation:readyPulse 1.8s infinite;
+}
+.btn.start-ready:hover{
+  background:linear-gradient(90deg,#2df5aa,var(--cyan));
+}
+
+/* Cloud Console Datacenter Selector Grid */
+.section-bar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:16px;
+}
+.section-bar h2{
+  margin:0;
+  font-size:1.85rem;
+  line-height:1;
+}
+.section-bar p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+.lc-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+@media(max-width:980px){.lc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.lc-grid{grid-template-columns:1fr}}
+
+.lc-card{
+  background:#0d1017;
+  border:1px solid #1b202c;
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.lc-card:hover{
+  border-color:#3a4663;
+  transform:translateY(-2px);
+}
+.lc-card.selected{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 1px var(--cyan),0 14px 34px rgba(56,232,255,.16);
+}
+.lc-card.selected.is-connected{
+  border-color:var(--emerald);
+  box-shadow:0 0 0 1px var(--emerald),0 14px 34px rgba(20,197,132,.2);
+}
+.lc-stage{
+  position:relative;
+  height:158px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 62%,rgba(58,76,130,.3) 0%,rgba(13,16,23,0) 68%),linear-gradient(180deg,#0b0e15 0%,#0d111a 100%);
+  border-bottom:1px solid #1b202c;
+  padding:12px;
+}
+.lc-stage-top{
+  position:absolute;
+  top:11px;
+  left:11px;
+  right:11px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.badge-ps5{
+  background:#1a56bd;
+  color:#fff;
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  padding:4px 7px;
+  border-radius:4px;
+}
+.badge-pro{
+  display:inline-flex;
+  border-radius:4px;
+  overflow:hidden;
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.badge-pro span:first-child{background:#f5d245;color:#111318;padding:4px 5px}
+.badge-pro span:last-child{background:#e5e7eb;color:#111318;padding:4px 6px;font-family:'JetBrains Mono',monospace}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.68rem;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  color:var(--emerald);
+  background:rgba(20,197,132,.1);
+  border:1px solid rgba(20,197,132,.35);
+}
+.status-pill::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor;
+}
+.console-svg{
+  width:112px;
+  height:112px;
+  margin-top:18px;
+  filter:drop-shadow(0 12px 16px rgba(0,0,0,.8));
+}
+.lc-body{
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+}
+.lc-meta-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+}
+.lc-model{
+  font-size:.92rem;
+  font-weight:700;
+  color:#fff;
+}
+.lc-node-id{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.66rem;
+  color:#7c88a1;
+}
+.lc-location{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:.76rem;
+  color:#95a0b8;
+  margin-top:-4px;
+}
+.flag-svg{
+  width:17px;
+  height:12px;
+  border-radius:2px;
+  flex-shrink:0;
+}
+.lc-specs{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#131722;
+  border:1px solid #1e2536;
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:.73rem;
+  color:#cbd5e1;
+}
+.lc-specs span:last-child{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--cyan);
+  font-weight:700;
+}
+.lc-select-btn{
+  width:100%;
+  padding:9px 12px;
+  border-radius:8px;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid #293145;
+  background:#121724;
+  color:#fff;
+  margin-top:auto;
+  transition:all .15s ease;
+}
+.lc-card.selected .lc-select-btn{
+  background:var(--cyan);
+  border-color:var(--cyan);
+  color:#06111a;
+}
+.lc-card.selected.is-connected .lc-select-btn{
+  background:var(--emerald);
+  border-color:var(--emerald);
+  color:#041810;
+}
+
+/* =========================================================
+   FULLSCREEN CHROMELESS WISTIA GAME STREAM & BLINKING POP-UP
+   ========================================================= */
+.stream-viewport{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:9999;
+  background:#000;
+  display:none;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.stream-viewport.active{
+  display:block;
+}
+
+/* Edge-to-edge 16:9 cover viewport with pointer shield so zero player controls appear */
+.video-stage{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  overflow:hidden;
+  pointer-events:none;
+}
+.video-stage wistia-player{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100vw;
+  height:56.25vw;
+  min-height:100vh;
+  min-width:177.78vh;
+  transform:translate(-50%,-50%);
+  display:block;
+  pointer-events:none;
+}
+
+/* Transparent Game Viewport Surface (prevents accidental clicks/pauses on the stream) */
+.game-surface-shield{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  cursor:crosshair;
+}
+
+/* Initial HDMI Signal Lock Overlay */
+.hdmi-lock-screen{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  background:radial-gradient(circle at center,#120c24 0%,#05030b 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  text-align:center;
+  padding:24px;
+  transition:opacity .65s ease,visibility .65s ease;
+}
+.hdmi-lock-screen.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.spinner-ring{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:3px solid rgba(56,232,255,.2);
+  border-top-color:var(--cyan);
+  border-right-color:var(--pink);
+  animation:spin .85s linear infinite;
+}
+
+/* Blinking Floating Controller / Keyboard & Mouse Pop-up */
+.input-popup{
+  position:absolute;
+  top:max(20px,env(safe-area-inset-top,20px));
+  right:20px;
+  z-index:35;
+  width:min(390px,calc(100vw - 32px));
+  background:rgba(12,8,26,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:2px solid var(--cyan);
+  border-radius:12px;
+  padding:16px 18px;
+  box-shadow:0 0 28px rgba(56,232,255,.45),0 18px 45px rgba(0,0,0,.85);
+  animation:popupBlink 1.35s ease-in-out infinite;
+  pointer-events:auto;
+}
+@media(max-width:640px){
+  .input-popup{
+    left:16px;
+    right:16px;
+    width:auto;
+    top:max(14px,env(safe-area-inset-top,14px));
+    padding:14px 15px;
+  }
+}
+.input-popup.gamepad-linked{
+  border-color:var(--emerald);
+  animation:none;
+  box-shadow:0 0 24px rgba(20,197,132,.4),0 16px 40px rgba(0,0,0,.85);
+}
+.input-popup.minimized{
+  display:none;
+}
+.popup-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.popup-alert-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:#061018;
+  background:var(--cyan);
+  padding:3px 9px;
+  border-radius:4px;
+  animation:badgeFlash 1.35s infinite;
+}
+.input-popup.gamepad-linked .popup-alert-pill{
+  background:var(--emerald);
+  animation:none;
+}
+.popup-close{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  color:var(--ink);
+  width:28px;
+  height:28px;
+  border-radius:6px;
+  font-size:1.1rem;
+  line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.popup-close:hover{
+  border-color:var(--peach);
+  color:var(--peach);
+}
+.popup-title{
+  margin:0 0 5px;
+  font-family:Anton,Impact,sans-serif;
+  font-size:1.25rem;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:#fff;
+  line-height:1.15;
+}
+.popup-desc{
+  margin:0 0 12px;
+  font-size:.9rem;
+  line-height:1.38;
+  color:#e2d9f3;
+}
+.device-pills{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.device-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(26,18,51,.9);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.device-chip svg{
+  color:var(--cyan);
+  flex-shrink:0;
+}
+.input-popup.gamepad-linked .device-chip:first-child{
+  border-color:var(--emerald);
+  color:var(--emerald);
+}
+
+/* Minimal Cloud Console HUD */
+.stream-hud-top{
+  position:absolute;
+  top:max(20px,env(safe-area-inset-top,20px));
+  left:20px;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(9,6,20,.65);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);
+  padding:6px 12px;
+  border-radius:6px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  color:#e5e7eb;
+  pointer-events:none;
+}
+@media(max-width:640px){
+  .stream-hud-top{
+    top:auto;
+    bottom:max(18px,env(safe-area-inset-bottom,18px));
+    left:16px;
+  }
+}
+.stream-hud-bottom{
+  position:absolute;
+  right:20px;
+  bottom:max(16px,env(safe-area-inset-bottom,16px));
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  pointer-events:auto;
+}
+.hud-btn{
+  background:rgba(9,6,20,.72);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+  font-family:Rajdhani,system-ui,sans-serif;
+  font-size:.84rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:7px 13px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.hud-btn:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+.hud-btn.danger:hover{
+  border-color:var(--pink);
+  color:var(--pink);
+}
+
+@keyframes blinkDot{
+  50%{opacity:.25}
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+@keyframes readyPulse{
+  0%,100%{box-shadow:0 0 22px rgba(20,197,132,.4)}
+  50%{box-shadow:0 0 42px rgba(20,197,132,.85)}
+}
+@keyframes popupBlink{
+  0%,100%{
+    border-color:var(--cyan);
+    box-shadow:0 0 26px rgba(56,232,255,.55),0 18px 45px rgba(0,0,0,.85);
+    transform:scale(1);
+  }
+  50%{
+    border-color:var(--pink);
+    box-shadow:0 0 34px rgba(255,46,136,.75),0 18px 45px rgba(0,0,0,.85);
+    transform:scale(1.015);
+  }
+}
+@keyframes badgeFlash{
+  0%,100%{background:var(--cyan);color:#061018}
+  50%{background:var(--pink);color:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG Hardware & Flag Definitions -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="psWhite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#dde3ee"/>
+      <stop offset="100%" stop-color="#aeb8cb"/>
+    </linearGradient>
+    <linearGradient id="psCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2232"/>
+      <stop offset="100%" stop-color="#0a0d14"/>
+    </linearGradient>
+    <g id="icon-ps5">
+      <ellipse cx="76" cy="134" rx="44" ry="5" fill="#05070c" opacity="0.85"/>
+      <path d="M84 18 L108 26 L104 128 L82 126 Z" fill="#171d2b"/>
+      <path d="M98 28 L101 29 L98 84 L96 84 Z" fill="#3b82f6" opacity="0.9"/>
+      <path d="M74 22 L99 27 L96 128 L72 126 Z" fill="url(#psCore)"/>
+      <path d="M64 25 L94 12 C96 52 94 94 92 129 L62 126 C64 88 66 56 64 25 Z" fill="url(#psWhite)"/>
+      <path d="M93 66 Q99 95 94 127 L88 128 L90 66 Z" fill="#cfd6e3"/>
+      <line x1="94" y1="78" x2="94" y2="112" stroke="#111622" stroke-width="1.4"/>
+      <path d="M26 105 C28 96 36 94 46 95 L58 95 C68 94 75 96 77 105 L81 124 C81 129 75 131 71 127 L64 117 L40 117 L33 127 C29 131 23 129 23 124 Z" fill="#eef2f8"/>
+      <path d="M40 107 L64 107 L61 118 L43 118 Z" fill="#141923"/>
+      <rect x="44" y="96" width="16" height="9" rx="2" fill="#d3dae6"/>
+      <circle cx="44" cy="111" r="3.4" fill="#232a3a"/>
+      <circle cx="60" cy="111" r="3.4" fill="#232a3a"/>
+    </g>
+    <g id="icon-ps5-pro">
+      <use href="#icon-ps5"/>
+      <path d="M64 69 L93 58 L93 61 L64 72 Z" fill="#151a24"/>
+      <path d="M64 74 L93 63 L93 66 L64 77 Z" fill="#151a24"/>
+      <path d="M64 79 L93 68 L93 71 L64 82 Z" fill="#151a24"/>
+    </g>
+    <g id="flag-us">
+      <rect width="24" height="16" fill="#b22234"/>
+      <path d="M0 2.5h24M0 5.5h24M0 8.5h24M0 11.5h24M0 14.5h24" stroke="#ffffff" stroke-width="1.3"/>
+      <rect width="10" height="9" fill="#3c3b6e"/>
+    </g>
+    <g id="flag-uk">
+      <rect width="24" height="16" fill="#012169"/>
+      <path d="M0 0 L24 16 M24 0 L0 16" stroke="#ffffff" stroke-width="2.6"/>
+      <path d="M0 0 L24 16 M24 0 L0 16" stroke="#c8102e" stroke-width="1.1"/>
+      <path d="M12 0 V16 M0 8 H24" stroke="#ffffff" stroke-width="4.2"/>
+      <path d="M12 0 V16 M0 8 H24" stroke="#c8102e" stroke-width="2.2"/>
+    </g>
+    <g id="flag-au">
+      <rect width="24" height="16" fill="#012169"/>
+      <path d="M0 0 L10 7 M10 0 L0 7" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M5 0 V7 M0 3.5 H10" stroke="#c8102e" stroke-width="1.4"/>
+      <circle cx="17.5" cy="5" r="1" fill="#ffffff"/>
+      <circle cx="19.5" cy="8.5" r="1" fill="#ffffff"/>
+      <circle cx="16.5" cy="11.5" r="1.2" fill="#ffffff"/>
+      <circle cx="6" cy="12" r="1.4" fill="#ffffff"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- Top Bar -->
+<header class="bar">
+  <div class="bar-inner">
+    <a class="logo" href="#top">PLAY<b>GTA</b><span>6</span></a>
+    <div class="nav-status">
+      <span class="net-pill"><span class="pulse-dot"></span> Datacenter Link: <strong>ONLINE</strong></span>
+    </div>
+  </div>
+</header>
+
+<!-- Pre-Game Cloud Console Lobby -->
+<main class="lobby-stage" id="lobbyStage">
+  <div class="lobby-wrap">
+    <section class="game-banner" aria-label="Cloud Console Launchpad">
+      <div>
+        <span class="eyebrow">Physical Cloud Hardware &bull; Pre-Launch Session</span>
+        <h1 class="display game-title">GRAND THEFT AUTO <span>VI</span><br>CLOUD STREAM</h1>
+        <p class="game-sub">Pair your browser directly to a dedicated physical PS5 or PS5 Pro console blade before launching the full-screen 4K game stream.</p>
+        <div class="spec-strip">
+          <span class="spec-tag cyan">4K UHD &middot; 120 FPS</span>
+          <span class="spec-tag">DualSense &amp; KBM Ready</span>
+          <span class="spec-tag">Zero Download</span>
+          <span class="spec-tag">HEVC Low-Latency Tunnel</span>
+        </div>
+      </div>
+
+      <!-- Interactive Console Connection & Start Control Box -->
+      <div class="session-box" id="sessionBox">
+        <div class="session-header">
+          <span class="session-label">Cloud Console Link</span>
+          <span class="state-badge" id="stateBadge">Disconnected</span>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="tele-item">
+            <small>Target Node</small>
+            <strong id="teleNode">PS5-PRO-MIA-04</strong>
+          </div>
+          <div class="tele-item">
+            <small>Datacenter</small>
+            <strong id="teleRegion">Miami &middot; 11 ms</strong>
+          </div>
+          <div class="tele-item">
+            <small>Video Output</small>
+            <strong id="teleQuality">Standby (4K120)</strong>
+          </div>
+          <div class="tele-item">
+            <small>HID Input Bridge</small>
+            <strong id="teleInput">Awaiting Pair</strong>
+          </div>
+        </div>
+
+        <div class="boot-console">
+          <div class="boot-bar-track">
+            <div class="boot-bar-fill" id="bootBarFill"></div>
+          </div>
+          <div class="boot-log" id="bootLog">&gt; Select a console blade and click Connect Cloud Console...</div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn" id="connectBtn">1. Connect Cloud Console</button>
+          <button type="button" class="btn" id="startStreamBtn" disabled>2. Start Full-Screen Game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Cloud Console Hardware Blades -->
+    <section aria-label="Available Cloud Consoles">
+      <div class="section-bar">
+        <div>
+          <h2 class="display">Select Cloud Console Blade</h2>
+          <p>Choose the closest physical PS5 / PS5 Pro node for lowest input latency.</p>
+        </div>
+      </div>
+
+      <div class="lc-grid" id="consoleGrid">
+        <!-- Console 1 -->
+        <article class="lc-card selected" data-node="PS5-PRO-MIA-04" data-region="Miami · 11 ms" data-model="PS5 Pro">
+          <div class="lc-stage">
+            <div class="lc-stage-top">
+              <span class="badge-pro"><span>PS5</span><span>PRO</span></span>
+              <span class="status-pill">Ready</span>
+            </div>
+            <svg class="console-svg" viewBox="0 0 130 145" aria-hidden="true"><use href="#icon-ps5-pro"/></svg>
+          </div>
+          <div class="lc-body">
+            <div class="lc-meta-row">
+              <span class="lc-model">PS5 Pro</span>
+              <span class="lc-node-id">PS5-PRO-MIA-04</span>
+            </div>
+            <div class="lc-location">
+              <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-us"/></svg>
+              <span>Miami &middot; US Southeast</span>
+            </div>
+            <div class="lc-specs">
+              <span>4K &middot; 120 FPS</span>
+              <span>11 ms</span>
+            </div>
+            <button type="button" class="lc-select-btn">Selected Blade</button>
+          </div>
+        </article>
+
+        <!-- Console 2 -->
+        <article class="lc-card" data-node="PS5-PRO-IAD-11" data-region="Ashburn · 14 ms" data-model="PS5 Pro">
+          <div class="lc-stage">
+            <div class="lc-stage-top">
+              <span class="badge-pro"><span>PS5</span><span>PRO</span></span>
+              <span class="status-pill">Ready</span>
+            </div>
+            <svg class="console-svg" viewBox="0 0 130 145" aria-hidden="true"><use href="#icon-ps5-pro"/></svg>
+          </div>
+          <div class="lc-body">
+            <div class="lc-meta-row">
+              <span class="lc-model">PS5 Pro</span>
+              <span class="lc-node-id">PS5-PRO-IAD-11</span>
+            </div>
+            <div class="lc-location">
+              <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-us"/></svg>
+              <span>Ashburn &middot; US East</span>
+            </div>
+            <div class="lc-specs">
+              <span>4K &middot; 120 FPS</span>
+              <span>14 ms</span>
+            </div>
+            <button type="button" class="lc-select-btn">Select Console</button>
+          </div>
+        </article>
+
+        <!-- Console 3 -->
+        <article class="lc-card" data-node="PS5-PRO-LHR-04" data-region="London · 19 ms" data-model="PS5 Pro">
+          <div class="lc-stage">
+            <div class="lc-stage-top">
+              <span class="badge-pro"><span>PS5</span><span>PRO</span></span>
+              <span class="status-pill">Ready</span>
+            </div>
+            <svg class="console-svg" viewBox="0 0 130 145" aria-hidden="true"><use href="#icon-ps5-pro"/></svg>
+          </div>
+          <div class="lc-body">
+            <div class="lc-meta-row">
+              <span class="lc-model">PS5 Pro</span>
+              <span class="lc-node-id">PS5-PRO-LHR-04</span>
+            </div>
+            <div class="lc-location">
+              <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-uk"/></svg>
+              <span>London &middot; EU West</span>
+            </div>
+            <div class="lc-specs">
+              <span>4K &middot; 120 FPS</span>
+              <span>19 ms</span>
+            </div>
+            <button type="button" class="lc-select-btn">Select Console</button>
+          </div>
+        </article>
+
+        <!-- Console 4 -->
+        <article class="lc-card" data-node="PS5-SYD-05" data-region="Sydney · 23 ms" data-model="PS5">
+          <div class="lc-stage">
+            <div class="lc-stage-top">
+              <span class="badge-ps5">PS5</span>
+              <span class="status-pill">Ready</span>
+            </div>
+            <svg class="console-svg" viewBox="0 0 130 145" aria-hidden="true"><use href="#icon-ps5"/></svg>
+          </div>
+          <div class="lc-body">
+            <div class="lc-meta-row">
+              <span class="lc-model">PS5 Standard</span>
+              <span class="lc-node-id">PS5-SYD-05</span>
+            </div>
+            <div class="lc-location">
+              <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-au"/></svg>
+              <span>Sydney &middot; Oceania</span>
+            </div>
+            <div class="lc-specs">
+              <span>4K &middot; 60 FPS</span>
+              <span>23 ms</span>
+            </div>
+            <button type="button" class="lc-select-btn">Select Console</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Vice City Skyline Silhouette -->
+  <svg class="skyline-bg" viewBox="0 0 1200 165" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="currentColor">
+    <path d="M0 165V118h36V96h24v22h34V82h30v36h26V102h28V62h32v40h28V84h36v30h28V48h34v66h26V92h36V36h32v56h30V104h38V74h34v40h28V82h38V44h30v70h34V96h38V68h30v46h28V88h36V38h30v64h34V106h38V78h36v36h28V90h34V62h30v52h32V102h42V165z"/>
+  </svg>
+</main>
+
+<!-- Full-Screen Chromeless Cloud Game Stream Viewport -->
+<div class="stream-viewport" id="streamViewport" aria-hidden="true">
+  <!-- Brief HDMI Signal Lock Screen (covers initial video buffering) -->
+  <div class="hdmi-lock-screen" id="hdmiLockScreen">
+    <div class="spinner-ring"></div>
+    <div class="display" style="font-size:1.5rem;letter-spacing:.06em;color:#fff">BOOTING GAME SESSION</div>
+    <div class="mono" style="font-size:.82rem;color:var(--cyan)" id="hdmiNodeLabel">PS5-PRO-MIA-04 &bull; 3840x2160 @ 120Hz</div>
+  </div>
+
+  <!-- Full-Screen Edge-to-Edge Wistia Stream Stage (Zero Player Controls) -->
+  <div class="video-stage" id="videoStage"></div>
+  <div class="game-surface-shield" aria-hidden="true"></div>
+
+  <!-- Blinking Controller / Keyboard & Mouse Hover Pop-Up -->
+  <aside class="input-popup" id="inputPopup" role="status" aria-live="polite">
+    <div class="popup-top">
+      <span class="popup-alert-pill" id="popupBadge">
+        <span class="pulse-dot" style="background:currentColor;box-shadow:none"></span>
+        <span id="popupBadgeText">Mobile Input Tip</span>
+      </span>
+      <button type="button" class="popup-close" id="closePopupBtn" aria-label="Hide controller notice">&times;</button>
+    </div>
+    <h3 class="popup-title" id="popupTitle">Connect Controller or Keyboard &amp; Mouse</h3>
+    <p class="popup-desc" id="popupDesc">For a better experience on mobile, connect a Bluetooth gamepad (PS5 DualSense / Xbox) or USB-C / Bluetooth keyboard &amp; mouse.</p>
+    <div class="device-pills">
+      <div class="device-chip" id="chipController">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="12" x2="10" y2="12"></line>
+          <line x1="8" y1="10" x2="8" y2="14"></line>
+          <line x1="15" y1="13" x2="15.01" y2="13"></line>
+          <line x1="18" y1="11" x2="18.01" y2="11"></line>
+          <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+        </svg>
+        <span id="chipControllerText">Controller (BT/USB)</span>
+      </div>
+      <div class="device-chip">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+        </svg>
+        <span>Keyboard &amp; Mouse</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Live Stream Telemetry Watermark -->
+  <div class="stream-hud-top">
+    <span class="pulse-dot"></span>
+    <span id="hudStreamMeta">IN-GAME &bull; PS5-PRO-MIA-04 &bull; 4K 120FPS</span>
+  </div>
+
+  <!-- Minimal Cloud Session Controls -->
+  <div class="stream-hud-bottom">
+    <button type="button" class="hud-btn" id="togglePopupBtn" style="display:none">Input Notice</button>
+    <button type="button" class="hud-btn" id="fullscreenBtn">Fullscreen</button>
+    <button type="button" class="hud-btn danger" id="disconnectBtn">Exit Game</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const WISTIA_MEDIA_ID = 'zqogrhrlfs';
+
+  const cards = Array.from(document.querySelectorAll('.lc-card'));
+  const sessionBox = document.getElementById('sessionBox');
+  const stateBadge = document.getElementById('stateBadge');
+  const teleNode = document.getElementById('teleNode');
+  const teleRegion = document.getElementById('teleRegion');
+  const teleQuality = document.getElementById('teleQuality');
+  const teleInput = document.getElementById('teleInput');
+  const bootBarFill = document.getElementById('bootBarFill');
+  const bootLog = document.getElementById('bootLog');
+  const connectBtn = document.getElementById('connectBtn');
+  const startStreamBtn = document.getElementById('startStreamBtn');
+
+  const streamViewport = document.getElementById('streamViewport');
+  const hdmiLockScreen = document.getElementById('hdmiLockScreen');
+  const hdmiNodeLabel = document.getElementById('hdmiNodeLabel');
+  const videoStage = document.getElementById('videoStage');
+  const hudStreamMeta = document.getElementById('hudStreamMeta');
+
+  const inputPopup = document.getElementById('inputPopup');
+  const popupBadgeText = document.getElementById('popupBadgeText');
+  const popupTitle = document.getElementById('popupTitle');
+  const popupDesc = document.getElementById('popupDesc');
+  const chipControllerText = document.getElementById('chipControllerText');
+  const closePopupBtn = document.getElementById('closePopupBtn');
+  const togglePopupBtn = document.getElementById('togglePopupBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const disconnectBtn = document.getElementById('disconnectBtn');
+
+  let selectedConsole = {
+    node: 'PS5-PRO-MIA-04',
+    region: 'Miami · 11 ms',
+    model: 'PS5 Pro'
+  };
+  let isConnecting = false;
+  let isConnected = false;
+  let connectTimer = null;
+
+  function resetConnectionState(){
+    if(connectTimer) clearInterval(connectTimer);
+    isConnecting = false;
+    isConnected = false;
+    sessionBox.classList.remove('connected');
+    stateBadge.className = 'state-badge';
+    stateBadge.textContent = 'Disconnected';
+    teleQuality.textContent = 'Standby (4K120)';
+    teleInput.textContent = 'Awaiting Pair';
+    bootBarFill.style.width = '0%';
+    bootLog.textContent = '> Blade ' + selectedConsole.node + ' selected. Ready to connect...';
+    connectBtn.disabled = false;
+    connectBtn.textContent = '1. Connect Cloud Console';
+    startStreamBtn.disabled = true;
+    startStreamBtn.classList.remove('start-ready');
+
+    cards.forEach(function(c){
+      c.classList.remove('is-connected');
+      const btn = c.querySelector('.lc-select-btn');
+      btn.textContent = c.classList.contains('selected') ? 'Selected Blade' : 'Select Console';
+    });
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      if(isConnecting) return;
+      cards.forEach(function(c){
+        c.classList.remove('selected', 'is-connected');
+        c.querySelector('.lc-select-btn').textContent = 'Select Console';
+      });
+      card.classList.add('selected');
+      card.querySelector('.lc-select-btn').textContent = 'Selected Blade';
+
+      selectedConsole = {
+        node: card.getAttribute('data-node'),
+        region: card.getAttribute('data-region'),
+        model: card.getAttribute('data-model')
+      };
+
+      teleNode.textContent = selectedConsole.node;
+      teleRegion.textContent = selectedConsole.region;
+      resetConnectionState();
+    });
+  });
+
+  connectBtn.addEventListener('click', function(){
+    if(isConnecting || isConnected) return;
+    isConnecting = true;
+    connectBtn.disabled = true;
+    connectBtn.textContent = 'Connecting to ' + selectedConsole.node + '...';
+
+    stateBadge.className = 'state-badge connecting';
+    stateBadge.textContent = 'Handshaking';
+
+    const steps = [
+      { pct: 22, msg: '> Allocating physical ' + selectedConsole.model + ' blade (' + selectedConsole.node + ')...' },
+      { pct: 48, msg: '> Initializing WebRTC 4K 120FPS HEVC stream tunnel...' },
+      { pct: 76, msg: '> Mounting virtual DualSense & KBM HID input bridge...' },
+      { pct: 100, msg: '> CONNECTED: ' + selectedConsole.node + ' HDMI-1 signal locked!' }
+    ];
+
+    let stepIndex = 0;
+    bootBarFill.style.width = steps[0].pct + '%';
+    bootLog.textContent = steps[0].msg;
+
+    connectTimer = setInterval(function(){
+      stepIndex++;
+      if(stepIndex < steps.length){
+        bootBarFill.style.width = steps[stepIndex].pct + '%';
+        bootLog.textContent = steps[stepIndex].msg;
+      } else {
+        clearInterval(connectTimer);
+        isConnecting = false;
+        isConnected = true;
+
+        sessionBox.classList.add('connected');
+        stateBadge.className = 'state-badge ready';
+        stateBadge.textContent = 'Connected · Ready';
+        teleQuality.textContent = '4K UHD · 120 FPS';
+        teleInput.textContent = 'HID Bridge Active';
+
+        connectBtn.textContent = 'Console Connected ✓';
+        startStreamBtn.disabled = false;
+        startStreamBtn.classList.add('start-ready');
+
+        const activeCard = document.querySelector('.lc-card.selected');
+        if(activeCard){
+          activeCard.classList.add('is-connected');
+          activeCard.querySelector('.lc-select-btn').textContent = 'Connected';
+        }
+      }
+    }, 520);
+  });
+
+  function enterNativeFullscreen(el){
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if(req){
+      try {
+        const promise = req.call(el);
+        if(promise && typeof promise.catch === 'function'){
+          promise.catch(function(){});
+        }
+      } catch(e){}
+    }
+  }
+
+  function exitNativeFullscreen(){
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      if(exit){
+        try {
+          const promise = exit.call(document);
+          if(promise && typeof promise.catch === 'function'){
+            promise.catch(function(){});
+          }
+        } catch(e){}
+      }
+    }
+  }
+
+  // Start Full-Screen Chromeless Wistia Game Stream
+  startStreamBtn.addEventListener('click', function(){
+    if(!isConnected) return;
+
+    hdmiNodeLabel.textContent = selectedConsole.node + ' • 3840x2160 @ 120Hz';
+    hudStreamMeta.textContent = 'IN-GAME • ' + selectedConsole.node + ' • 4K 120FPS';
+
+    inputPopup.classList.remove('minimized');
+    togglePopupBtn.style.display = 'none';
+
+    streamViewport.classList.add('active');
+    streamViewport.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('streaming-active');
+    hdmiLockScreen.classList.remove('hidden');
+
+    enterNativeFullscreen(streamViewport);
+
+    // Mount chromeless <wistia-player> with all controls disabled & loop enabled
+    videoStage.innerHTML = '';
+    const playerEl = document.createElement('wistia-player');
+    playerEl.setAttribute('media-id', WISTIA_MEDIA_ID);
+    playerEl.setAttribute('aspect', '1.7777777777777777');
+    playerEl.setAttribute('autoplay', '');
+    playerEl.setAttribute('controls-visible-on-load', 'false');
+    playerEl.setAttribute('big-play-button', 'false');
+    playerEl.setAttribute('play-bar-control', 'false');
+    playerEl.setAttribute('play-pause-notifier', 'false');
+    playerEl.setAttribute('small-play-button', 'false');
+    playerEl.setAttribute('volume-control', 'false');
+    playerEl.setAttribute('settings-control', 'false');
+    playerEl.setAttribute('fullscreen-control', 'false');
+    playerEl.setAttribute('end-video-behavior', 'loop');
+    videoStage.appendChild(playerEl);
+
+    let revealed = false;
+    function revealStream(){
+      if(revealed) return;
+      revealed = true;
+      hdmiLockScreen.classList.add('hidden');
+    }
+
+    // Trigger playback with sound immediately on user click once Wistia element initializes
+    if(window.customElements && customElements.whenDefined){
+      customElements.whenDefined('wistia-player').then(function(){
+        try {
+          playerEl.muted = false;
+          const p = playerEl.play();
+          if(p && typeof p.catch === 'function'){
+            p.catch(function(){
+              playerEl.muted = true;
+              playerEl.play();
+            });
+          }
+        } catch(e){}
+      });
+    }
+
+    playerEl.addEventListener('play', function(){
+      setTimeout(revealStream, 250);
+    });
+
+    // Guaranteed fallback reveal so HDMI boot cover always clears cleanly
+    setTimeout(revealStream, 1400);
+  });
+
+  closePopupBtn.addEventListener('click', function(){
+    inputPopup.classList.add('minimized');
+    togglePopupBtn.style.display = 'inline-block';
+  });
+
+  togglePopupBtn.addEventListener('click', function(){
+    inputPopup.classList.remove('minimized');
+    togglePopupBtn.style.display = 'none';
+  });
+
+  window.addEventListener('gamepadconnected', function(e){
+    const padName = (e.gamepad && e.gamepad.id) ? e.gamepad.id.split('(')[0].trim() : 'Gamepad';
+    inputPopup.classList.add('gamepad-linked');
+    popupBadgeText.textContent = 'Controller Paired';
+    popupTitle.textContent = padName + ' Connected';
+    popupDesc.textContent = 'Low-latency hardware gamepad input is active on ' + selectedConsole.node + '.';
+    chipControllerText.textContent = 'Controller Active';
+  });
+
+  fullscreenBtn.addEventListener('click', function(){
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      exitNativeFullscreen();
+    } else {
+      enterNativeFullscreen(streamViewport);
+    }
+  });
+
+  disconnectBtn.addEventListener('click', function(){
+    exitNativeFullscreen();
+    const activePlayer = videoStage.querySelector('wistia-player');
+    if(activePlayer && typeof activePlayer.pause === 'function'){
+      try { activePlayer.pause(); } catch(e){}
+    }
+    videoStage.innerHTML = '';
+    streamViewport.classList.remove('active');
+    streamViewport.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('streaming-active');
+  });
+})();
+</script>
+</body>
+</html>
