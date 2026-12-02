@@ -143,6 +143,8 @@ h2::after{content:"";display:block;width:76px;height:5px;background:linear-gradi
 .card li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
 .card li::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;background:var(--cyan);transform:rotate(45deg)}
 .card.soon li::before{background:var(--peach)}
+.card.soon .btn{background:var(--peach);color:#1b0a14}
+.card.soon .btn:hover{background:var(--cyan);color:#070512}
 
 /* steps */
 .band{background:var(--panel)}
@@ -385,8 +387,8 @@ footer p{max-width:72ch;margin:16px 0 0}
         <a class="btn js-open-modal" href="#" id="join" data-badge="Free 60 Min Cloud Console" data-title="Unlock Your Console Slot">Sign up to play</a>
       </article>
 
-      <article class="card active">
-        <span class="status on">Available Now</span>
+      <article class="card soon">
+        <span class="status wait">Available Now</span>
         <h3>1 Month Console</h3>
         <div class="time">30 DAYS</div>
         <p>One full month on a real PS5 or PS5 Pro in our datacenters, streamed straight to your browser.</p>
@@ -394,7 +396,7 @@ footer p{max-width:72ch;margin:16px 0 0}
           <li>30 days of cloud console access</li>
           <li>Real PS5 &amp; PS5 Pro hardware (up to 4K &middot; 120 FPS)</li>
           <li>Global regions: US East, Miami, LATAM &amp; Oceania</li>
-          <li>Grab a new console slot when your Month ends</li>
+          <li>Grab a new console slot when your hour ends</li>
         </ul>
         <a class="btn js-open-modal" href="#" data-badge="Free 1 Month Cloud Console" data-title="Unlock Your Console Slot">Sign up to play</a>
       </article>
