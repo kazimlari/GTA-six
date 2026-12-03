@@ -184,10 +184,14 @@ footer p{max-width:72ch;margin:16px 0 0}
 .modal h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:2rem;line-height:1.05;margin:14px 0 0;color:#fff}
 .modal h3::after{content:"";display:block;width:54px;height:4px;background:linear-gradient(90deg,var(--pink),var(--peach),var(--cyan));margin-top:10px}
 .modal-desc{color:var(--muted);margin:14px 0 22px;font-size:1.05rem}
-.modal-steps{list-style:none;margin:0 0 24px;padding:0;counter-reset:ms}
+.modal-steps{list-style:none;margin:0 0 16px;padding:0;counter-reset:ms}
 .modal-steps li{counter-increment:ms;display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--pink);padding:11px 14px;margin-bottom:10px;font-weight:600;color:var(--ink)}
 .modal-steps li:last-child{margin-bottom:0}
 .modal-steps li::before{content:counter(ms);flex:0 0 30px;height:30px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,46,136,.16);border:1px solid var(--pink);color:var(--peach);font-family:Anton,Impact,sans-serif;font-size:1.1rem;line-height:1}
+.modal-deals-note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--cyan);padding:11px 14px;margin:0 0 20px;font-size:.94rem;line-height:1.45;color:var(--muted)}
+.modal-deals-note strong{display:block;color:var(--cyan);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.modal.is-month .modal-deals-note{border-left-color:var(--peach)}
+.modal.is-month .modal-deals-note strong{color:var(--peach)}
 .modal-form{display:flex;flex-direction:column;gap:12px}
 .modal-label{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:-4px}
 .modal-input{width:100%;padding:14px 16px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-family:Rajdhani,system-ui,sans-serif;font-size:1.05rem;font-weight:600;transition:border-color .15s,box-shadow .15s}
@@ -467,6 +471,10 @@ footer p{max-width:72ch;margin:16px 0 0}
         <li>Complete 1 quick deal</li>
         <li id="mobileModalStep3">Unlock a 60-minute PS5 / PS5 Pro session</li>
       </ol>
+      <div class="modal-deals-note">
+        <strong>What kinds of ads (deals) are included?</strong>
+        Mobile games and apps, free trials, surveys and more from our partners.
+      </div>
       <form class="modal-form" id="offerForm" novalidate>
         <label class="modal-label" for="playerEmail">Email address</label>
         <input class="modal-input" type="email" id="playerEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
@@ -973,3 +981,4 @@ footer p{max-width:72ch;margin:16px 0 0}
 </script>
 </body>
 </html>
+```[cite: 1]
