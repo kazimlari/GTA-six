@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
   />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -18,7 +18,7 @@
       --glass-border: rgba(255, 255, 255, 0.22);
       --glass-border-active: rgba(120, 195, 255, 0.85);
       --ps-blue: rgba(0, 112, 209, 0.55);
-      --text-color: rgba(255, 255, 255, 0.82);
+      --text-color: rgba(255, 255, 255, 0.85);
     }
 
     * {
@@ -40,19 +40,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    /* Fullscreen Edge-to-Edge Video Layer */
     .video-stage {
       position: fixed;
       inset: 0;
       width: 100vw;
-      height: 100dvh;
+      height: 100vh;
       background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
     }
 
     wistia-player[media-id='yap2qjcqzc']:not(:defined) {
-      background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/yap2qjcqzc/swatch');
+      background: center / cover no-repeat url('https://fast.wistia.com/embed/medias/yap2qjcqzc/swatch');
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
@@ -60,13 +62,15 @@
     }
 
     wistia-player {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
 
-    /* Desktop fallback notice (hidden on touch/mobile devices) */
+    /* Desktop fallback notice (hidden on mobile/touch screens) */
     .desktop-notice {
       display: none;
       position: fixed;
@@ -93,17 +97,14 @@
       }
     }
 
-    /* PS5 DualSense Mobile Overlay */
+    /* Hovering PS5 DualSense Overlay */
     .ps5-overlay {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: 20;
       pointer-events: none;
-      padding:
-        max(10px, env(safe-area-inset-top))
-        max(14px, env(safe-area-inset-right))
-        max(12px, env(safe-area-inset-bottom))
-        max(14px, env(safe-area-inset-left));
     }
 
     .ps-btn {
@@ -111,8 +112,8 @@
       touch-action: none;
       background: var(--glass-bg);
       border: 1.5px solid var(--glass-border);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       color: var(--text-color);
       display: flex;
       align-items: center;
@@ -132,7 +133,7 @@
     /* Shoulder Triggers (L1/L2 & R1/R2) */
     .shoulder-group {
       position: absolute;
-      top: max(10px, env(safe-area-inset-top));
+      top: max(12px, env(safe-area-inset-top));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -172,7 +173,7 @@
     /* Top Center: Create, Touchpad, Options */
     .top-center-cluster {
       position: absolute;
-      top: max(10px, env(safe-area-inset-top));
+      top: max(12px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -210,7 +211,7 @@
       box-shadow: 0 0 8px rgba(75, 175, 255, 0.8);
     }
 
-    /* D-Pad (Left Upper-Mid) */
+    /* D-Pad */
     .dpad-cluster {
       position: absolute;
       left: max(18px, env(safe-area-inset-left));
@@ -253,7 +254,7 @@
       opacity: 0.85;
     }
 
-    /* Face Buttons: Triangle, Circle, Cross, Square (Right Upper-Mid) */
+    /* Face Buttons: Triangle, Circle, Cross, Square */
     .face-cluster {
       position: absolute;
       right: max(18px, env(safe-area-inset-right));
@@ -279,12 +280,12 @@
     .btn-triangle {
       top: 0;
       left: 32.5%;
-      color: rgba(64, 224, 180, 0.9);
+      color: rgba(64, 224, 180, 0.92);
     }
     .btn-circle {
       right: 0;
       top: 32.5%;
-      color: rgba(255, 102, 102, 0.9);
+      color: rgba(255, 102, 102, 0.92);
     }
     .btn-cross {
       bottom: 0;
@@ -294,13 +295,13 @@
     .btn-square {
       left: 0;
       top: 32.5%;
-      color: rgba(235, 130, 210, 0.9);
+      color: rgba(235, 130, 210, 0.92);
     }
 
     /* Dual Analog Sticks (L3 & R3) */
     .stick-zone {
       position: absolute;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(16px, env(safe-area-inset-bottom));
       width: clamp(92px, 20vmin, 114px);
       height: clamp(92px, 20vmin, 114px);
       border-radius: 50%;
@@ -335,7 +336,7 @@
       justify-content: center;
       font-size: 10px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.6);
       transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.1), background 0.08s ease;
       pointer-events: none;
     }
@@ -348,10 +349,10 @@
       color: #fff;
     }
 
-    /* Bottom Center: PS Button & Audio/Mute Toggle */
+    /* Bottom Center: PS Button & Audio Toggle */
     .bottom-center-cluster {
       position: absolute;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(16px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -373,7 +374,7 @@
     }
 
     .mic-mute-btn {
-      width: 30px;
+      width: 34px;
       height: 16px;
       border-radius: 999px;
       font-size: 8px;
@@ -386,7 +387,7 @@
       color: rgba(255, 200, 110, 0.95);
     }
 
-    /* Portrait Phone Layout Adjustments */
+    /* Portrait Phone Layout */
     @media (orientation: portrait) {
       .dpad-cluster {
         bottom: 145px;
@@ -412,6 +413,7 @@
   </style>
 </head>
 <body>
+  <!-- Fullscreen Gameplay Video -->
   <div class="video-stage" id="stage">
     <wistia-player
       id="video"
@@ -419,7 +421,7 @@
       autoplay
       muted
       silent-autoplay="allow"
-      fit-strategy="contain"
+      fit-strategy="cover"
       end-video-behavior="loop"
       big-play-button="false"
       controls-visible-on-load="false"
@@ -436,7 +438,7 @@
 
   <div class="desktop-notice">Mobile-only PS5 touch overlay — view on a mobile device</div>
 
-  <!-- PS5 DualSense Transparent Touch Overlay -->
+  <!-- Floating PS5 DualSense Controller Overlay -->
   <div class="ps5-overlay" id="ps5Overlay" aria-label="PS5 Touch Controller">
     <!-- Left Triggers -->
     <div class="shoulder-group shoulder-left">
@@ -519,8 +521,8 @@
     let audioUnlocked = false;
 
     function unlockVideoAndFullscreen() {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen?.().catch(() => {});
       }
       if (player && !audioUnlocked) {
         player.muted = false;
@@ -530,10 +532,8 @@
       }
     }
 
-    // Unlock audio & fullscreen on first touch anywhere
     document.addEventListener("pointerdown", unlockVideoAndFullscreen, { once: true });
 
-    // Dedicated sound mute/unmute toggle on the DualSense mic button
     audioToggleBtn.addEventListener("pointerdown", (e) => {
       e.stopPropagation();
       if (!player) return;
@@ -543,19 +543,17 @@
       audioToggleBtn.classList.toggle("audio-on", !player.muted);
     });
 
-    // Haptic feedback helper for supported mobile browsers
     function triggerHaptic(ms = 12) {
       if (navigator.vibrate) {
         navigator.vibrate(ms);
       }
     }
 
-    // Emit custom controller events for optional game logic hooks
     function emitControllerEvent(detail) {
       window.dispatchEvent(new CustomEvent("ps5input", { detail }));
     }
 
-    // Multi-touch Digital Buttons (Supports pressing multiple buttons simultaneously)
+    // Multi-touch Digital Buttons
     document.querySelectorAll("[data-btn]").forEach((btn) => {
       const code = btn.dataset.btn;
       const activePointers = new Set();
@@ -584,7 +582,7 @@
       btn.addEventListener("pointercancel", release);
     });
 
-    // Responsive Analog Sticks (L3 & R3) with spring-back physics
+    // Responsive Analog Sticks (L3 & R3)
     function setupAnalogStick(zoneId) {
       const zone = document.getElementById(zoneId);
       const nub = zone.querySelector(".stick-nub");
