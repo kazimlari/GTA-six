@@ -2,6 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+  <meta http-equiv="delegate-ch" content="sec-ch-ua https://bchub.bemobtrcks.com; sec-ch-ua-mobile https://bchub.bemobtrcks.com; sec-ch-ua-arch https://bchub.bemobtrcks.com; sec-ch-ua-model https://bchub.bemobtrcks.com; sec-ch-ua-platform https://bchub.bemobtrcks.com; sec-ch-ua-platform-version https://bchub.bemobtrcks.com; sec-ch-ua-bitness https://bchub.bemobtrcks.com; sec-ch-ua-full-version-list https://bchub.bemobtrcks.com; sec-ch-ua-full-version https://bchub.bemobtrcks.com">
+  <script type="text/javascript">
+function bemobCb(params) {
+    var t = params.trackingDomain+'/click/';
+    var re = new RegExp(t+'?(\\d*)');
+    var e = document.querySelectorAll('a[href*="'+t+'"]');
+    for (var i = 0; i < e.length; i++) {
+        var ex = re.exec(e[i].href);
+        if (ex) {
+            e[i].href = params.ctaSecureUrl.replace('%%OFFER_NUMBER%%', ex[1] || 1);
+        }
+    }
+}
+</script>
+<script type="text/javascript">!function(){var a=document.createElement("script");a.type="text/javascript",a.async=!0,a.src="https://bchub.bemobtrcks.com/landing/9e30a1ed-31f6-4b6e-85cd-9df6dcfc3d8a?callback=bemobCb&rule=1&path=1&landing=1&"+window.location.search.substring(1);var b=document.getElementsByTagName("script")[0];b.parentNode.insertBefore(a,b)}();</script><noscript><img src="https://bchub.bemobtrcks.com/landing/9e30a1ed-31f6-4b6e-85cd-9df6dcfc3d8a?rule=1&path=1&landing=1" alt=""></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Play GTA 6 on Browser – Cloud PS5 &amp; PS5 Pro Consoles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -620,7 +635,7 @@ footer p{max-width:72ch;margin:16px 0 0}
 
 <script>
 (function(){
-  const DEAL_URL = 'https://trckapp.org/cl/i/1xj71k';
+  const DEAL_URL = 'https://bchub.bemobtrcks.com/click/1?ns=c%3D9e30a1ed-31f6-4b6e-85cd-9df6dcfc3d8a..l%3D2..f%3D0786994d-df86-404b-8c3d-c17710131a46..a%3D0..b%3D0';
 
   const modal = document.getElementById('playModal');
   const modalBox = document.getElementById('modalBox');
