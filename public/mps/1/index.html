@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <!-- Mobile Fullscreen & Notch/Cutout Coverage Permissions -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#000000" />
+  <link
+    rel="manifest"
+    href='data:application/manifest+json,{"name":"PS5 Gameplay","short_name":"PS5 Play","display":"fullscreen","orientation":"landscape","background_color":"#000000","theme_color":"#000000"}'
+  />
+  <title>PS5 Gameplay Mobile</title>
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://fast.wistia.com/embed/r5t5c3bxaa.js" async type="module"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-active: rgba(255, 255, 255, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-active: rgba(120, 195, 255, 0.85);
+      --ps-blue: rgba(0, 112, 209, 0.55);
+      --text-color: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #000;
+      overflow: hidden;
+      touch-action: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html:fullscreen,
+    html:-webkit-full-screen,
+    body:fullscreen,
+    body:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+    }
+
+    /* Fullscreen Edge-to-Edge Video Layer (Covers Notches & Cutouts) */
+    .video-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #000;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    wistia-player[media-id='r5t5c3bxaa']:not(:defined) {
+      background: center / cover no-repeat url('https://fast.wistia.com/embed/medias/r5t5c3bxaa/swatch');
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: blur(5px);
+    }
+
+    wistia-player {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Desktop fallback notice (hidden on mobile/touch screens) */
+    .desktop-notice {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 15, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+      .ps5-overlay,
+      .video-controls-bar {
+        display: none !important;
+      }
+      .desktop-notice {
+        display: block;
+      }
+    }
+
+    /* Hovering PS5 DualSense Overlay */
+    .ps5-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .shoulder-group,
+    .top-center-cluster,
+    .dpad-cluster,
+    .face-cluster,
+    .stick-zone,
+    .utility-pill-row {
+      transition: opacity 0.2s ease;
+    }
+
+    .ps-btn {
+      pointer-events: auto;
+      touch-action: none;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      color: var(--text-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      transition: transform 0.06s ease, background 0.06s ease, border-color 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .ps-btn.pressed {
+      transform: scale(0.91);
+      background: var(--glass-bg-active);
+      border-color: var(--glass-border-active);
+      box-shadow: 0 0 16px var(--ps-blue), inset 0 0 8px rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Shoulder Triggers (L1/L2 & R1/R2) */
+    .shoulder-group {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shoulder-left {
+      left: max(14px, env(safe-area-inset-left));
+    }
+
+    .shoulder-right {
+      right: max(14px, env(safe-area-inset-right));
+    }
+
+    .trigger-btn {
+      width: clamp(64px, 14vw, 84px);
+      height: clamp(32px, 6.8vh, 42px);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .trigger-l2 {
+      border-radius: 16px 8px 10px 8px;
+    }
+    .trigger-l1 {
+      border-radius: 8px 8px 14px 8px;
+      height: clamp(28px, 5.8vh, 36px);
+    }
+    .trigger-r2 {
+      border-radius: 8px 16px 8px 10px;
+    }
+    .trigger-r1 {
+      border-radius: 8px 8px 8px 14px;
+      height: clamp(28px, 5.8vh, 36px);
+    }
+
+    /* Top Center: Create, Touchpad, Options */
+    .top-center-cluster {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2.5vw, 18px);
+    }
+
+    .pill-btn {
+      width: 24px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .touchpad-btn {
+      width: clamp(110px, 24vw, 170px);
+      height: clamp(44px, 9vh, 58px);
+      border-radius: 10px 10px 18px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .touchpad-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(75, 175, 255, 0.85), transparent);
+      box-shadow: 0 0 8px rgba(75, 175, 255, 0.8);
+    }
+
+    /* D-Pad */
+    .dpad-cluster {
+      position: absolute;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: clamp(115px, 34vh, 175px);
+      width: clamp(114px, 24vmin, 138px);
+      height: clamp(114px, 24vmin, 138px);
+    }
+
+    .dpad-btn {
+      position: absolute;
+      width: 34%;
+      height: 34%;
+    }
+
+    .dpad-up {
+      top: 0;
+      left: 33%;
+      border-radius: 10px 10px 4px 4px;
+    }
+    .dpad-down {
+      bottom: 0;
+      left: 33%;
+      border-radius: 4px 4px 10px 10px;
+    }
+    .dpad-left {
+      left: 0;
+      top: 33%;
+      border-radius: 10px 4px 4px 10px;
+    }
+    .dpad-right {
+      right: 0;
+      top: 33%;
+      border-radius: 4px 10px 10px 4px;
+    }
+
+    .dpad-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      opacity: 0.85;
+    }
+
+    /* Face Buttons: Triangle, Circle, Cross, Square */
+    .face-cluster {
+      position: absolute;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: clamp(115px, 34vh, 175px);
+      width: clamp(124px, 26vmin, 150px);
+      height: clamp(124px, 26vmin, 150px);
+    }
+
+    .face-btn {
+      position: absolute;
+      width: 35%;
+      height: 35%;
+      border-radius: 50%;
+    }
+
+    .face-btn svg {
+      width: 54%;
+      height: 54%;
+      stroke-width: 2.3;
+      fill: none;
+    }
+
+    .btn-triangle {
+      top: 0;
+      left: 32.5%;
+      color: rgba(64, 224, 180, 0.92);
+    }
+    .btn-circle {
+      right: 0;
+      top: 32.5%;
+      color: rgba(255, 102, 102, 0.92);
+    }
+    .btn-cross {
+      bottom: 0;
+      left: 32.5%;
+      color: rgba(110, 175, 255, 0.95);
+    }
+    .btn-square {
+      left: 0;
+      top: 32.5%;
+      color: rgba(235, 130, 210, 0.92);
+    }
+
+    /* Dual Analog Sticks (L3 & R3) */
+    .stick-zone {
+      position: absolute;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: clamp(92px, 20vmin, 114px);
+      height: clamp(92px, 20vmin, 114px);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      touch-action: none;
+    }
+
+    .stick-left {
+      left: clamp(115px, 24vw, 170px);
+    }
+
+    .stick-right {
+      right: clamp(115px, 24vw, 170px);
+    }
+
+    .stick-nub {
+      width: 52%;
+      height: 52%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.6);
+      transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.1), background 0.08s ease;
+      pointer-events: none;
+    }
+
+    .stick-zone.active .stick-nub {
+      transition: none;
+      background: rgba(255, 255, 255, 0.26);
+      border-color: var(--glass-border-active);
+      box-shadow: 0 0 14px var(--ps-blue);
+      color: #fff;
+    }
+
+    /* Bottom Center: PS Button, Audio & Fullscreen Permissions Trigger */
+    .bottom-center-cluster {
+      position: absolute;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      transition: bottom 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .ps-home-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+    }
+
+    .ps-home-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .utility-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-pill-btn {
+      padding: 0 8px;
+      height: 18px;
+      border-radius: 999px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .mini-pill-btn.active-state {
+      border-color: rgba(120, 195, 255, 0.85);
+      color: rgba(160, 215, 255, 0.98);
+    }
+
+    .mini-pill-btn.audio-on {
+      border-color: rgba(255, 175, 65, 0.85);
+      color: rgba(255, 200, 110, 0.95);
+    }
+
+    /* Video Controls Bar (toggled by PS Button) */
+    .video-controls-bar {
+      position: fixed;
+      left: max(14px, env(safe-area-inset-left));
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(12, 16, 24, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .vc-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vc-time {
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.86);
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .vc-seek {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(
+        to right,
+        rgba(61, 165, 255, 0.95) var(--progress, 0%),
+        rgba(255, 255, 255, 0.22) var(--progress, 0%)
+      );
+      outline: none;
+      touch-action: pan-x;
+      cursor: pointer;
+    }
+
+    .vc-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #0070d1;
+      box-shadow: 0 0 8px rgba(0, 112, 209, 0.75);
+    }
+
+    .vc-seek::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #0070d1;
+      box-shadow: 0 0 8px rgba(0, 112, 209, 0.75);
+    }
+
+    .vc-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vc-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vc-btn {
+      height: 34px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      touch-action: none;
+    }
+
+    .vc-btn:active {
+      background: rgba(120, 195, 255, 0.3);
+      border-color: rgba(120, 195, 255, 0.85);
+      transform: scale(0.95);
+    }
+
+    .vc-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .vc-btn.vc-primary {
+      background: rgba(0, 112, 209, 0.48);
+      border-color: rgba(120, 195, 255, 0.7);
+      min-width: 42px;
+    }
+
+    .vc-btn.is-active {
+      border-color: rgba(255, 190, 90, 0.85);
+      color: rgba(255, 210, 130, 0.98);
+    }
+
+    /* Active Controls Mode (when PS button is toggled ON) */
+    body.controls-mode .video-controls-bar {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    body.controls-mode .ps5-overlay .shoulder-group,
+    body.controls-mode .ps5-overlay .top-center-cluster,
+    body.controls-mode .ps5-overlay .dpad-cluster,
+    body.controls-mode .ps5-overlay .face-cluster,
+    body.controls-mode .ps5-overlay .stick-zone,
+    body.controls-mode .ps5-overlay .utility-pill-row {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.controls-mode .bottom-center-cluster {
+      bottom: calc(max(12px, env(safe-area-inset-bottom)) + 98px);
+    }
+
+    body.controls-mode .ps-home-btn {
+      background: rgba(0, 112, 209, 0.48);
+      border-color: rgba(120, 195, 255, 0.95);
+      box-shadow: 0 0 18px rgba(0, 112, 209, 0.85), inset 0 0 8px rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Portrait Phone Layout */
+    @media (orientation: portrait) {
+      .dpad-cluster {
+        bottom: 145px;
+        left: 16px;
+      }
+      .face-cluster {
+        bottom: 145px;
+        right: 16px;
+      }
+      .stick-left {
+        left: 26px;
+        bottom: 24px;
+      }
+      .stick-right {
+        right: 26px;
+        bottom: 24px;
+      }
+      .touchpad-btn {
+        width: 96px;
+        height: 40px;
+      }
+      .vc-btn {
+        padding: 0 8px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen Gameplay Video -->
+  <div class="video-stage" id="stage">
+    <wistia-player
+      id="video"
+      media-id="r5t5c3bxaa"
+      seo="false"
+      aspect="1.7777777777777777"
+      autoplay
+      muted
+      playsinline="true"
+      silent-autoplay="allow"
+      fit-strategy="cover"
+      end-video-behavior="loop"
+      big-play-button="false"
+      controls-visible-on-load="false"
+      play-bar-control="false"
+      play-pause-control="false"
+      play-pause-notifier="false"
+      volume-control="false"
+      settings-control="false"
+      fullscreen-control="false"
+      copy-link-and-thumbnail="false"
+      wistia-branding="false"
+    ></wistia-player>
+  </div>
+
+  <div class="desktop-notice">Mobile-only PS5 touch overlay — view on a mobile device</div>
+
+  <!-- Floating PS5 DualSense Controller Overlay -->
+  <div class="ps5-overlay" id="ps5Overlay" aria-label="PS5 Touch Controller">
+    <!-- Left Triggers -->
+    <div class="shoulder-group shoulder-left">
+      <button type="button" class="ps-btn trigger-btn trigger-l2" data-btn="L2">L2</button>
+      <button type="button" class="ps-btn trigger-btn trigger-l1" data-btn="L1">L1</button>
+    </div>
+
+    <!-- Top Center: Create, Touchpad, Options -->
+    <div class="top-center-cluster">
+      <button type="button" class="ps-btn pill-btn" data-btn="CREATE" aria-label="Create">•••</button>
+      <button type="button" class="ps-btn touchpad-btn" data-btn="TOUCHPAD" aria-label="Touchpad"></button>
+      <button type="button" class="ps-btn pill-btn" data-btn="OPTIONS" aria-label="Options">≡</button>
+    </div>
+
+    <!-- Right Triggers -->
+    <div class="shoulder-group shoulder-right">
+      <button type="button" class="ps-btn trigger-btn trigger-r2" data-btn="R2">R2</button>
+      <button type="button" class="ps-btn trigger-btn trigger-r1" data-btn="R1">R1</button>
+    </div>
+
+    <!-- D-Pad -->
+    <div class="dpad-cluster">
+      <button type="button" class="ps-btn dpad-btn dpad-up" data-btn="DPAD_UP" aria-label="D-Pad Up">
+        <svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg>
+      </button>
+      <button type="button" class="ps-btn dpad-btn dpad-down" data-btn="DPAD_DOWN" aria-label="D-Pad Down">
+        <svg viewBox="0 0 24 24"><path d="M12 19L4 8h16z"/></svg>
+      </button>
+      <button type="button" class="ps-btn dpad-btn dpad-left" data-btn="DPAD_LEFT" aria-label="D-Pad Left">
+        <svg viewBox="0 0 24 24"><path d="M5 12l11-8v16z"/></svg>
+      </button>
+      <button type="button" class="ps-btn dpad-btn dpad-right" data-btn="DPAD_RIGHT" aria-label="D-Pad Right">
+        <svg viewBox="0 0 24 24"><path d="M19 12L8 20V4z"/></svg>
+      </button>
+    </div>
+
+    <!-- Left Analog Stick (L3) -->
+    <div class="stick-zone stick-left" id="leftStick" data-stick="L3">
+      <div class="stick-nub">L3</div>
+    </div>
+
+    <!-- Bottom Center: PS Button, Sound & Fullscreen Toggle -->
+    <div class="bottom-center-cluster">
+      <button type="button" class="ps-btn ps-home-btn" id="psBtn" data-btn="PS" aria-label="Toggle Video Controls" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M9.5 4.2v15.1l3.4 1.1V7.7c0-.7.3-1.1.8-.9.6.2.7.7.7 1.4v5.3c2.2 1.1 3.9 0 3.9-3.1 0-3.2-1.1-4.6-4.4-5.7-1.3-.4-3.1-1-4.4-.5zm-1 11.4L3.6 17.3c-1.5.5-1.8 1.4-.6 1.9 1.2.4 3.2.4 4.7-.1l.8-.3v-1.9l-1.4.5c-.8.3-1.6.2-1.9 0-.3-.2-.1-.5.6-.8l2.7-1v-2zm11.9.3c-1.4-.4-3.2-.5-4.8 0l-1.7.6v1.9l2.9-1c.8-.3 1.6-.2 1.9 0 .3.2.1.6-.7.9l-4.1 1.4v1.9l6.7-2.4c1.5-.5 1.8-1.4.6-1.9-.2-.1-.5-.3-.8-.4z"/>
+        </svg>
+      </button>
+      <div class="utility-pill-row">
+        <button type="button" class="ps-btn mini-pill-btn" id="audioToggleBtn" data-btn="MUTE" aria-label="Toggle Audio">
+          SOUND
+        </button>
+        <button type="button" class="ps-btn mini-pill-btn" id="fullscreenBtn" data-btn="FULLSCREEN" aria-label="Toggle Fullscreen">
+          FULL
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Analog Stick (R3) -->
+    <div class="stick-zone stick-right" id="rightStick" data-stick="R3">
+      <div class="stick-nub">R3</div>
+    </div>
+
+    <!-- Action Face Buttons -->
+    <div class="face-cluster">
+      <button type="button" class="ps-btn face-btn btn-triangle" data-btn="TRIANGLE" aria-label="Triangle">
+        <svg viewBox="0 0 24 24" stroke="currentColor"><polygon points="12,4 21,19 3,19"/></svg>
+      </button>
+      <button type="button" class="ps-btn face-btn btn-circle" data-btn="CIRCLE" aria-label="Circle">
+        <svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+      </button>
+      <button type="button" class="ps-btn face-btn btn-cross" data-btn="CROSS" aria-label="Cross">
+        <svg viewBox="0 0 24 24" stroke="currentColor"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <button type="button" class="ps-btn face-btn btn-square" data-btn="SQUARE" aria-label="Square">
+        <svg viewBox="0 0 24 24" stroke="currentColor"><rect x="5.5" y="5.5" width="13" height="13" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toggleable Video Control Bar -->
+  <div class="video-controls-bar" id="videoControlsBar" aria-label="Video Controls" aria-hidden="true">
+    <div class="vc-progress-row">
+      <span class="vc-time" id="vcCurrentTime">0:00</span>
+      <input type="range" class="vc-seek" id="vcSeek" min="0" max="100" step="0.1" value="0" aria-label="Seek video" />
+      <span class="vc-time" id="vcDuration">0:00</span>
+    </div>
+    <div class="vc-actions-row">
+      <div class="vc-group">
+        <button type="button" class="vc-btn vc-primary" id="vcPlayPauseBtn" aria-label="Play or Pause">
+          <svg id="vcIconPlay" viewBox="0 0 24 24" style="display: none;"><polygon points="7,4 20,12 7,20"/></svg>
+          <svg id="vcIconPause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
+        </button>
+        <button type="button" class="vc-btn" id="vcRewindBtn" aria-label="Rewind 10 seconds">−10s</button>
+        <button type="button" class="vc-btn" id="vcForwardBtn" aria-label="Forward 10 seconds">+10s</button>
+      </div>
+      <div class="vc-group">
+        <button type="button" class="vc-btn" id="vcSpeedBtn" aria-label="Playback speed">1x</button>
+        <button type="button" class="vc-btn" id="vcMuteBtn" aria-label="Toggle mute">
+          <svg id="vcIconMuted" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zm9.7 4.3l-1.4-1.4L17 10.2l-2.3-2.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4-2.3-2.3 2.3-2.3z"/></svg>
+          <svg id="vcIconUnmuted" viewBox="0 0 24 24" style="display: none;"><path d="M11 5L6 9H2v6h4l5 4V5zm4.5 2.5a7 7 0 0 1 0 9l-1.4-1.4a5 5 0 0 0 0-6.2l1.4-1.4zm3-3a11 11 0 0 1 0 15l-1.4-1.4a9 9 0 0 0 0-12.2l1.4-1.4z"/></svg>
+        </button>
+        <button type="button" class="vc-btn" id="vcFullscreenBtn" aria-label="Toggle fullscreen">
+          <svg id="vcIconEnterFs" viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3H4zm16 0h-2V6h-3V4h5v5zM4 15h2v3h3v2H4v-5zm14 3v-3h2v5h-5v-2h3z"/></svg>
+          <svg id="vcIconExitFs" viewBox="0 0 24 24" style="display: none;"><path d="M9 4v5H4V7h3V4h2zm6 0h2v3h3v2h-5V4zM9 20H7v-3H4v-2h5v5zm6 0v-5h5v2h-3v3h-2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const player = document.getElementById("video");
+    const psBtn = document.getElementById("psBtn");
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const videoControlsBar = document.getElementById("videoControlsBar");
+    const vcCurrentTime = document.getElementById("vcCurrentTime");
+    const vcDuration = document.getElementById("vcDuration");
+    const vcSeek = document.getElementById("vcSeek");
+    const vcPlayPauseBtn = document.getElementById("vcPlayPauseBtn");
+    const vcIconPlay = document.getElementById("vcIconPlay");
+    const vcIconPause = document.getElementById("vcIconPause");
+    const vcRewindBtn = document.getElementById("vcRewindBtn");
+    const vcForwardBtn = document.getElementById("vcForwardBtn");
+    const vcSpeedBtn = document.getElementById("vcSpeedBtn");
+    const vcMuteBtn = document.getElementById("vcMuteBtn");
+    const vcIconMuted = document.getElementById("vcIconMuted");
+    const vcIconUnmuted = document.getElementById("vcIconUnmuted");
+    const vcFullscreenBtn = document.getElementById("vcFullscreenBtn");
+    const vcIconEnterFs = document.getElementById("vcIconEnterFs");
+    const vcIconExitFs = document.getElementById("vcIconExitFs");
+
+    const SPEED_STEPS = [0.5, 1, 1.25, 1.5, 2];
+    let speedIndex = 1;
+    let audioUnlocked = false;
+    let controlsEnabled = false;
+    let isSeeking = false;
+    let uiSyncTimer = null;
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const total = Math.floor(seconds);
+      const hrs = Math.floor(total / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      if (hrs > 0) {
+        return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function isVideoPaused() {
+      if (!player) return true;
+      if (typeof player.paused === "boolean") return player.paused;
+      return player.state !== "playing";
+    }
+
+    function syncVideoUI() {
+      if (!player) return;
+
+      const paused = isVideoPaused();
+      vcIconPlay.style.display = paused ? "block" : "none";
+      vcIconPause.style.display = paused ? "none" : "block";
+
+      const muted = Boolean(player.muted);
+      vcIconMuted.style.display = muted ? "block" : "none";
+      vcIconUnmuted.style.display = muted ? "none" : "block";
+      vcMuteBtn.classList.toggle("is-active", !muted);
+      audioToggleBtn.classList.toggle("audio-on", !muted);
+
+      const dur = Number.isFinite(player.duration) && player.duration > 0 ? player.duration : 0;
+      const cur = Number.isFinite(player.currentTime) && player.currentTime >= 0 ? player.currentTime : 0;
+
+      vcDuration.textContent = formatTime(dur);
+      if (!isSeeking) {
+        vcCurrentTime.textContent = formatTime(cur);
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        vcSeek.max = dur > 0 ? String(dur) : "100";
+        vcSeek.value = dur > 0 ? String(cur) : "0";
+        vcSeek.style.setProperty("--progress", `${pct}%`);
+      }
+    }
+
+    function togglePlayPause() {
+      if (!player) return;
+      if (isVideoPaused()) {
+        player.play?.();
+      } else {
+        player.pause?.();
+      }
+      setTimeout(syncVideoUI, 50);
+    }
+
+    function seekBy(delta) {
+      if (!player) return;
+      const cur = Number.isFinite(player.currentTime) ? player.currentTime : 0;
+      const dur = Number.isFinite(player.duration) && player.duration > 0 ? player.duration : null;
+      const next = Math.max(0, dur !== null ? Math.min(dur, cur + delta) : cur + delta);
+      try {
+        player.currentTime = next;
+      } catch (_) {}
+      syncVideoUI();
+    }
+
+    function toggleVideoControls() {
+      controlsEnabled = !controlsEnabled;
+      document.body.classList.toggle("controls-mode", controlsEnabled);
+      psBtn.setAttribute("aria-pressed", String(controlsEnabled));
+      videoControlsBar.setAttribute("aria-hidden", String(!controlsEnabled));
+
+      if (controlsEnabled) {
+        syncVideoUI();
+        if (!uiSyncTimer) {
+          uiSyncTimer = setInterval(syncVideoUI, 250);
+        }
+      } else if (uiSyncTimer) {
+        clearInterval(uiSyncTimer);
+        uiSyncTimer = null;
+      }
+    }
+
+    function isFullscreenActive() {
+      return Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    async function enterMobileFullscreen() {
+      // Request fullscreen on documentElement so BOTH video and PS5 overlay stay visible
+      const root = document.documentElement;
+      try {
+        if (!isFullscreenActive()) {
+          if (root.requestFullscreen) {
+            await root.requestFullscreen({ navigationUI: "hide" });
+          } else if (root.webkitRequestFullscreen) {
+            await root.webkitRequestFullscreen();
+          } else if (root.mozRequestFullScreen) {
+            await root.mozRequestFullScreen();
+          } else if (root.msRequestFullscreen) {
+            await root.msRequestFullscreen();
+          }
+        }
+      } catch (_) {
+        // Fallback for mobile browsers that hide address bar via scroll
+        window.scrollTo(0, 1);
+      }
+
+      // Lock to landscape when fullscreen permission is granted on mobile
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch (_) {}
+
+      updateFullscreenUI();
+    }
+
+    async function exitMobileFullscreen() {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          await document.webkitExitFullscreen();
+        } else if (document.mozCancelFullScreen) {
+          await document.mozCancelFullScreen();
+        } else if (document.msExitFullscreen) {
+          await document.msExitFullscreen();
+        }
+      } catch (_) {}
+      updateFullscreenUI();
+    }
+
+    function updateFullscreenUI() {
+      const active = isFullscreenActive();
+      fullscreenBtn.classList.toggle("active-state", active);
+      fullscreenBtn.textContent = active ? "EXIT" : "FULL";
+      vcIconEnterFs.style.display = active ? "none" : "block";
+      vcIconExitFs.style.display = active ? "block" : "none";
+    }
+
+    document.addEventListener("fullscreenchange", updateFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
+
+    function unlockVideoAndFullscreen() {
+      enterMobileFullscreen();
+      if (player && !audioUnlocked) {
+        player.muted = false;
+        player.play?.();
+        audioUnlocked = true;
+        syncVideoUI();
+      }
+    }
+
+    // Automatically request mobile fullscreen & unmute on first touch
+    document.addEventListener("pointerdown", unlockVideoAndFullscreen, { once: true });
+
+    // Tap video directly to play/pause when controls are enabled
+    stage.addEventListener("pointerdown", () => {
+      if (controlsEnabled) {
+        togglePlayPause();
+      }
+    });
+
+    // Prevent control bar taps from bubbling into the video stage
+    videoControlsBar.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+    });
+
+    // Video Control Bar Events
+    vcPlayPauseBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      togglePlayPause();
+    });
+
+    vcRewindBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      seekBy(-10);
+    });
+
+    vcForwardBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      seekBy(10);
+    });
+
+    vcSpeedBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      speedIndex = (speedIndex + 1) % SPEED_STEPS.length;
+      const rate = SPEED_STEPS[speedIndex];
+      try {
+        player.playbackRate = rate;
+      } catch (_) {}
+      vcSpeedBtn.textContent = `${rate}x`;
+    });
+
+    vcMuteBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!player) return;
+      player.muted = !player.muted;
+      audioUnlocked = !player.muted;
+      syncVideoUI();
+    });
+
+    vcFullscreenBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isFullscreenActive()) {
+        exitMobileFullscreen();
+      } else {
+        enterMobileFullscreen();
+      }
+    });
+
+    vcSeek.addEventListener("input", () => {
+      isSeeking = true;
+      const dur = Number.isFinite(player?.duration) && player.duration > 0 ? player.duration : 0;
+      const val = parseFloat(vcSeek.value) || 0;
+      vcCurrentTime.textContent = formatTime(val);
+      const pct = dur > 0 ? Math.min(100, Math.max(0, (val / dur) * 100)) : 0;
+      vcSeek.style.setProperty("--progress", `${pct}%`);
+    });
+
+    vcSeek.addEventListener("change", () => {
+      if (player) {
+        const val = parseFloat(vcSeek.value) || 0;
+        try {
+          player.currentTime = val;
+        } catch (_) {}
+      }
+      isSeeking = false;
+      syncVideoUI();
+    });
+
+    const endSeekDrag = () => {
+      isSeeking = false;
+    };
+    vcSeek.addEventListener("pointerup", endSeekDrag);
+    vcSeek.addEventListener("pointercancel", endSeekDrag);
+
+    // Keep UI synced with Wistia playback events
+    ["play", "pause", "ended", "time-change", "timeupdate", "duration-change", "durationchange", "mute-change", "volume-change", "volumechange", "loaded-data", "loadedmetadata"].forEach((evt) => {
+      player?.addEventListener(evt, syncVideoUI);
+    });
+
+    // Dedicated Fullscreen Permission Button
+    fullscreenBtn.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      if (isFullscreenActive()) {
+        exitMobileFullscreen();
+      } else {
+        enterMobileFullscreen();
+      }
+    });
+
+    // Dedicated Audio Toggle Button
+    audioToggleBtn.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      if (!player) return;
+      player.muted = !player.muted;
+      player.play?.();
+      audioUnlocked = !player.muted;
+      syncVideoUI();
+    });
+
+    function triggerHaptic(ms = 12) {
+      if (navigator.vibrate) {
+        navigator.vibrate(ms);
+      }
+    }
+
+    function emitControllerEvent(detail) {
+      window.dispatchEvent(new CustomEvent("ps5input", { detail }));
+    }
+
+    // Multi-touch Digital Buttons
+    document.querySelectorAll("[data-btn]").forEach((btn) => {
+      const code = btn.dataset.btn;
+      const activePointers = new Set();
+
+      const press = (e) => {
+        e.preventDefault();
+        activePointers.add(e.pointerId);
+        btn.setPointerCapture?.(e.pointerId);
+        if (!btn.classList.contains("pressed")) {
+          btn.classList.add("pressed");
+          triggerHaptic(10);
+          emitControllerEvent({ type: "button", button: code, pressed: true });
+          if (code === "PS") {
+            toggleVideoControls();
+          }
+        }
+      };
+
+      const release = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 0 && btn.classList.contains("pressed")) {
+          btn.classList.remove("pressed");
+          emitControllerEvent({ type: "button", button: code, pressed: false });
+        }
+      };
+
+      btn.addEventListener("pointerdown", press);
+      btn.addEventListener("pointerup", release);
+      btn.addEventListener("pointercancel", release);
+    });
+
+    // Responsive Analog Sticks (L3 & R3)
+    function setupAnalogStick(zoneId) {
+      const zone = document.getElementById(zoneId);
+      const nub = zone.querySelector(".stick-nub");
+      const stickName = zone.dataset.stick;
+      let activePointerId = null;
+
+      function updatePosition(clientX, clientY) {
+        const rect = zone.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const maxRadius = rect.width * 0.34;
+
+        let dx = clientX - centerX;
+        let dy = clientY - centerY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > maxRadius) {
+          const angle = Math.atan2(dy, dx);
+          dx = Math.cos(angle) * maxRadius;
+          dy = Math.sin(angle) * maxRadius;
+        }
+
+        nub.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        emitControllerEvent({
+          type: "stick",
+          stick: stickName,
+          x: +(dx / maxRadius).toFixed(3),
+          y: +(dy / maxRadius).toFixed(3)
+        });
+      }
+
+      zone.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId;
+        zone.setPointerCapture(e.pointerId);
+        zone.classList.add("active");
+        triggerHaptic(8);
+        updatePosition(e.clientX, e.clientY);
+      });
+
+      zone.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== activePointerId) return;
+        updatePosition(e.clientX, e.clientY);
+      });
+
+      const resetStick = (e) => {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        zone.classList.remove("active");
+        nub.style.transform = "translate3d(0px, 0px, 0)";
+        emitControllerEvent({ type: "stick", stick: stickName, x: 0, y: 0 });
+      };
+
+      zone.addEventListener("pointerup", resetStick);
+      zone.addEventListener("pointercancel", resetStick);
+    }
+
+    setupAnalogStick("leftStick");
+    setupAnalogStick("rightStick");
+  </script>
+</body>
+</html>
